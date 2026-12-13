@@ -31,6 +31,9 @@ li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #262a42}
 li:last-child{border:0}
 li::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
 article p{margin:0;padding:0 20px 20px;color:#aeb4d0;font-weight:400}
+.video{max-width:800px;margin:0 auto 32px;text-align:center}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#161929}
+.video a{display:inline-block;padding:12px;color:#aeb4d0}
 footer{margin-top:48px;text-align:center;color:#8c93b4;font-size:13px}
 @media (prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
 </style>
@@ -39,6 +42,10 @@ footer{margin-top:48px;text-align:center;color:#8c93b4;font-size:13px}
 <main>
 <h1>Perk Builds</h1>
 <p class="sub">Fortnite Save the World · my traps and weapons</p>
+<section class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/Q1YO4KgCgPE" title="My YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<a href="https://www.youtube.com/watch?v=Q1YO4KgCgPE">Watch on YouTube</a>
+</section>
 <nav aria-label="Filter builds"></nav>
 <div class="grid"></div>
 <footer>Fan-made page. Not affiliated with or endorsed by Epic Games.</footer>
