@@ -85,6 +85,7 @@ const icons = {
   'Ceiling Gas Trap':'CeilingGasTrap.png',
   'Floor Freeze Trap':'FloorFreezeTrap.png',
   'Sound Wall':'SoundWall.png',
+  'Sunbeam Bundlebuss':'Bundlebuss.webp',
   'Sunbeam Xenon Bow':'XenonBow.png',
   'Tar Pit':'TarPit.png',
   'Wall Darts':'WallDarts.png',
@@ -97,7 +98,7 @@ const symbol = {Floor:'▲', Wall:'▶', Ceiling:'▼', Weapons:'✦'};
 document.querySelector('.grid').innerHTML = Object.values(groups).flat().sort(([a], [b]) => a.localeCompare(b)).map(([name, rarity, type, perks, note]) => `
   <article class="${rarity.toLowerCase()}" data-kind="${kind(type)}">
     <header>
-      <div class="icon" aria-hidden="true">${symbol[kind(type)]}<img src="${icons[name] || 'Bundlebuss.png'}" alt="" onerror="this.remove()"></div>
+      <div class="icon" aria-hidden="true">${symbol[kind(type)]}<img src="${icons[name]}" alt="" onerror="this.remove()"></div>
       <div><div class="tag">${rarity} · ${type}</div><h2>${name}</h2></div>
     </header>
     <ol>${perks.map(p => `<li>${p}</li>`).join('')}</ol>
