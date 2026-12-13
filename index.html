@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STW Perk Builds</title>
+<meta name="description" content="My Fortnite Save the World trap and weapon perk builds.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -100px,#34296b,transparent) #0d0f1a;color:#eef0f8;font:500 15px/1.4 Inter,system-ui,sans-serif}
+main{max-width:1140px;margin:0 auto;padding:56px 16px 32px}
+h1{margin:0;text-align:center;font:800 clamp(48px,9vw,88px)/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.sub{margin:8px 0 32px;text-align:center;color:#aeb4d0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px}
+button{cursor:pointer;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid #3a3f63;background:#171a2b;color:inherit;font:600 14px Inter,system-ui,sans-serif}
+button:hover{border-color:#8f86e8}
+button[aria-pressed=true]{background:#eef0f8;border-color:#eef0f8;color:#12142a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px;align-items:start}
+article{--c:#f08a2c;background:#161929;border:1px solid #2b2f4a;border-radius:20px;overflow:hidden;transition:transform .15s,border-color .15s}
+article:hover{transform:translateY(-4px);border-color:var(--c)}
+article.epic{--c:#a66bff}
+article[hidden]{display:none}
+header{display:flex;align-items:center;gap:16px;padding:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,transparent),transparent);border-top:4px solid var(--c)}
+.icon{flex:none;position:relative;width:84px;height:84px;display:grid;place-items:center;border-radius:16px;background:#0d0f1a99;color:var(--c);font-size:30px}
+.icon img{position:absolute;inset:4px;width:76px;height:76px;object-fit:contain;background:#161929}
+.tag{color:var(--c);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+h2{margin:4px 0 0;font:700 28px/1.05 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+ol{list-style:none;margin:0;padding:8px 20px 16px}
+li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #262a42}
+li:last-child{border:0}
+li::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+article p{margin:0;padding:0 20px 20px;color:#aeb4d0;font-weight:400}
+footer{margin-top:48px;text-align:center;color:#8c93b4;font-size:13px}
+@media (prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Perk Builds</h1>
+<p class="sub">Fortnite Save the World · my traps and weapons</p>
+<nav aria-label="Filter builds"></nav>
+<div class="grid"></div>
+<footer>Fan-made page. Not affiliated with or endorsed by Epic Games.</footer>
+</main>
+<script>
+// Icon = the item name in lowercase with dashes, next to this file: "Wall Darts" -> wall-darts.webp
+const R='+42% Reload Speed', D='+42% Durability', CR='+30 Critical Rating', CD='+135% Crit Damage',
+  PHY='Element: Physical and +44% Damage', EN='Element: Energy and +20% Damage', DMG='+30% Damage', EFF='+30% Effect Duration',
+  BH='+17% Increased Building Health', HEAL='Heals attached building 4.8% of its Max Health every 10 seconds. Does not stack.';
+
+const groups = {
+  'TRAPS': [
+    ['Anti-Air Trap','Legendary','Floor Trap',['+50% Range',R,'+50% Range',R,D,HEAL]],
+    ['Floor Freeze Trap','Legendary','Floor Trap',['+15% Impact and Knockback',R,'+15% Impact and Knockback',R,D,EFF]],
+    ['Tar Pit','Legendary','Floor Trap',['Element: Fire and +20% Damage',D,R,D,R,D]],
+    ['Sound Wall','Legendary','Wall Trap',[D,R,D,D,D,BH]],
+    ['Wall Darts','Legendary','Wall Trap',[PHY,CR,CD,DMG,R,BH]],
+    ['Wall Dynamo','Legendary','Wall Trap',[EN,CR,CD,DMG,R,BH]],
+    ['Wall Spikes','Legendary','Wall Trap',[PHY,CR,CD,CR,CD,HEAL]],
+    ['Ceiling Electric Field','Legendary','Ceiling Trap',[EN,CR,CD,CR,CD,D]],
+    ['Ceiling Gas Trap','Legendary','Ceiling Trap',[PHY,CR,CD,DMG,R,EFF]],
+  ],
+  'WEAPONS': [
+    ['Brightcore The Potshot','Legendary','Explosive Weapon',[CD,'+75% Reload Speed','Element: Water and +20% Damage',CR,'+36% Damage to Mist Monsters and Bosses'],'Causes Affliction damage for 6 seconds.'],
+    ['Sunbeam Bundlebuss','Legendary','Assault Rifle',[CR,'+75% Reload Speed','Element: Water and +20% Damage',CD,CD],'Landing 5 hits in a row on a single target causes a small explosion damaging enemies within 0.5 tiles of the target for 70% damage.'],
+    ['Sunbeam Xenon Bow','Legendary','Sniper Rifle',[EN,'+75% Reload Speed','+42% Fire Rate',CD,CR],'Causes Affliction damage for 6 seconds.'],
+    ['Brightcore The Baron','Epic','Melee Hardware',['+30% Attack Speed','+40 Armor',PHY,'+14% Movement Speed','+14% Movement Speed']],
+  ],
+};
+
+const slug = n => n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-');
+const kind = type => type.endsWith('Trap') ? type.replace(' Trap','') : 'Weapons';
+const symbol = {Floor:'▲', Wall:'▶', Ceiling:'▼', Weapons:'✦'};
+
+document.querySelector('.grid').innerHTML = Object.values(groups).flat().map(([name, rarity, type, perks, note]) => `
+  <article class="${rarity.toLowerCase()}" data-kind="${kind(type)}">
+    <header>
+      <div class="icon" aria-hidden="true">${symbol[kind(type)]}<img src="${slug(name)}.webp" alt="" onerror="this.remove()"></div>
+      <div><div class="tag">${rarity} · ${type}</div><h2>${name}</h2></div>
+    </header>
+    <ol>${perks.map(p => `<li>${p}</li>`).join('')}</ol>
+    ${note ? `<p>${note}</p>` : ''}
+  </article>`).join('');
+
+const nav = document.querySelector('nav');
+nav.innerHTML = ['All', ...Object.keys(symbol)].map(k => `<button type="button" aria-pressed="${k === 'All'}">${k}</button>`).join('');
+nav.onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  nav.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('article').forEach(a => a.hidden = b.textContent !== 'All' && a.dataset.kind !== b.textContent);
+};
+</script>
+</body>
+</html>
